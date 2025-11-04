@@ -1,77 +1,76 @@
 // Importamos el modelo Especie desde models/index.js
-const { Especie } = require('../models');
+// require('../models') funciona porque CommonJS busca 'index.js' automáticamente
+const { Especie: Especie_vc } = require('../models'); 
 
 // GET todas las Especies
-exports.getEspecies = async (req, res) => {
+exports.getEspecies_vc = async (req_vc, res_vc) => {
   try {
-    const especies = await Especie.findAll();
-    res.json(especies);
-  } catch (error) {
-    return res.status(500).json({ message: "Error al obtener especies", error: error.message });
+    const especies_vc = await Especie_vc.findAll();
+    res_vc.json(especies_vc);
+  } catch (error_vc) {
+    return res_vc.status(500).json({ message_vc: "Error al obtener especies", error_vc: error_vc.message });
   }
 };
 
 // GET una Especie por ID
-exports.getEspecie = async (req, res) => {
+exports.getEspecie_vc = async (req_vc, res_vc) => {
   try {
-    // Usamos el nombre de la ruta, ej: /especies/12
-    const { id } = req.params; 
-    const especie = await Especie.findByPk(id);
+    const { id: id_vc } = req_vc.params;
+    const especie_vc = await Especie_vc.findByPk(id_vc);
 
-    if (!especie) {
-      return res.status(404).json({ message: "Especie no encontrada" });
+    if (!especie_vc) {
+      return res_vc.status(404).json({ message_vc: "Especie no encontrada" });
     }
-    res.json(especie);
-  } catch (error) {
-    return res.status(500).json({ message: "Error al obtener especie", error: error.message });
+    res_vc.json(especie_vc);
+  } catch (error_vc) {
+    return res_vc.status(500).json({ message_vc: "Error al obtener especie", error_vc: error_vc.message });
   }
 };
 
 // CREATE una Especie
-exports.createEspecie = async (req, res) => {
+exports.createEspecie_vc = async (req_vc, res_vc) => {
   try {
-    // El body debe traer los datos que coinciden con el modelo
-    const newEspecie = await Especie.create(req.body);
-    res.status(201).json(newEspecie);
-  } catch (error) {
-    return res.status(500).json({ message: "Error al crear especie", error: error.message });
+    const newEspecie_vc = await Especie_vc.create(req_vc.body);
+    res_vc.status(201).json(newEspecie_vc);
+  } catch (error_vc) {
+    return res_vc.status(500).json({ message_vc: "Error al crear especie", error_vc: error_vc.message });
   }
 };
 
 // UPDATE una Especie
-exports.updateEspecie = async (req, res) => {
+exports.updateEspecie_vc = async (req_vc, res_vc) => {
   try {
-    const { id } = req.params;
+    const { id: id_vc } = req_vc.params;
 
-    const [rowsUpdated] = await Especie.update(req.body, {
-      where: { idEspecie_vc: id } // Usamos el nombre real de la columna PK
+    const [rowsUpdated_vc] = await Especie_vc.update(req_vc.body, {
+      where: { idEspecie_vc: id_vc } 
     });
 
-    if (rowsUpdated === 0)
-      return res.status(404).json({ message: "Especie no encontrada" });
+    if (rowsUpdated_vc === 0)
+      return res_vc.status(404).json({ message_vc: "Especie no encontrada" });
 
-    const updatedEspecie = await Especie.findByPk(id);
-    res.json(updatedEspecie);
+    const updatedEspecie_vc = await Especie_vc.findByPk(id_vc);
+    res_vc.json(updatedEspecie_vc);
 
-  } catch (error) {
-    return res.status(500).json({ message: "Error al actualizar especie", error: error.message });
+  } catch (error_vc) {
+    return res_vc.status(500).json({ message_vc: "Error al actualizar especie", error_vc: error_vc.message });
   }
 };
 
 // DELETE una Especie
-exports.deleteEspecie = async (req, res) => {
+exports.deleteEspecie_vc = async (req_vc, res_vc) => {
   try {
-    const { id } = req.params;
-    const rowsDeleted = await Especie.destroy({
-      where: { idEspecie_vc: id } // Usamos el nombre real de la columna PK
+    const { id: id_vc } = req_vc.params;
+    const rowsDeleted_vc = await Especie_vc.destroy({
+      where: { idEspecie_vc: id_vc } 
     });
 
-    if (rowsDeleted === 0) {
-      return res.status(404).json({ message: "Especie no encontrada" });
+    if (rowsDeleted_vc === 0) {
+      return res_vc.status(404).json({ message_vc: "Especie no encontrada" });
     }
 
-    res.sendStatus(204); // 204 = No Content (Éxito)
-  } catch (error) {
-    return res.status(500).json({ message: "Error al eliminar especie", error: error.message });
+    res_vc.sendStatus(204); 
+  } catch (error_vc) {
+    return res_vc.status(500).json({ message_vc: "Error al eliminar especie", error_vc: error_vc.message });
   }
 };

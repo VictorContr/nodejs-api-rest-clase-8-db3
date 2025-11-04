@@ -1,43 +1,43 @@
 'use strict';
 
-const fs = require('fs');
-const path = require('path');
-const Sequelize = require('sequelize');
-const process = require('process');
-const basename = path.basename(__filename);
-const env = process.env.NODE_ENV || 'development';
-const config = require(__dirname + '/../config/config.js')[env];
-const db = {};
+const fs_vc = require('fs');
+const path_vc = require('path');
+const Sequelize_vc = require('sequelize');
+const process_vc = require('process');
+const basename_vc = path_vc.basename(__filename);
+const env_vc = process_vc.env.NODE_ENV || 'development';
+const config_vc = require(__dirname + '/../config/config.js')[env_vc];
+const db_vc = {};
 
-let sequelize;
-if (config.use_env_variable) {
-  sequelize = new Sequelize(process.env[config.use_env_variable], config);
+let sequelize_vc;
+if (config_vc.use_env_variable) {
+  sequelize_vc = new Sequelize_vc(process_vc.env[config_vc.use_env_variable], config_vc);
 } else {
-  sequelize = new Sequelize(config.database, config.username, config.password, config);
+  sequelize_vc = new Sequelize_vc(config_vc.database, config_vc.username, config_vc.password, config_vc);
 }
 
-fs
+fs_vc
   .readdirSync(__dirname)
-  .filter(file => {
+  .filter(file_vc => {
     return (
-      file.indexOf('.') !== 0 &&
-      file !== basename &&
-      file.slice(-3) === '.js' &&
-      file.indexOf('.test.js') === -1
+      file_vc.indexOf('.') !== 0 &&
+      file_vc !== basename_vc &&
+      file_vc.slice(-3) === '.js' &&
+      file_vc.indexOf('.test.js') === -1
     );
   })
-  .forEach(file => {
-    const model = require(path.join(__dirname, file))(sequelize, Sequelize.DataTypes);
-    db[model.name] = model;
+  .forEach(file_vc => {
+    const model_vc = require(path_vc.join(__dirname, file_vc))(sequelize_vc, Sequelize_vc.DataTypes);
+    db_vc[model_vc.name] = model_vc;
   });
 
-Object.keys(db).forEach(modelName => {
-  if (db[modelName].associate) {
-    db[modelName].associate(db);
+Object.keys(db_vc).forEach(modelName_vc => {
+  if (db_vc[modelName_vc].associate) {
+    db_vc[modelName_vc].associate(db_vc);
   }
 });
 
-db.sequelize = sequelize;
-db.Sequelize = Sequelize;
+db_vc.sequelize_vc = sequelize_vc;
+db_vc.Sequelize_vc = Sequelize_vc;
 
-module.exports = db;
+module.exports = db_vc;

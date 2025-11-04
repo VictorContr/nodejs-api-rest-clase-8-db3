@@ -1,65 +1,60 @@
-var createError = require('http-errors');
-var express = require('express');
-const { engine } = require('express-handlebars');
-var path = require('path');
-var cookieParser = require('cookie-parser');
-var logger = require('morgan');
+const createError_vc = require('http-errors');
+const express = require('express');
+const { engine: engine_vc } = require('express-handlebars'); // Así se importa con 'require'
+const path_vc = require('path');
+const cookieParser_vc = require('cookie-parser');
+const logger_vc = require('morgan');
 
-var indexRouter = require('./routes/index');
-var usersRouter = require('./routes/users');
-let especieRouter = require('./routes/especies')
+const indexRouter_vc = require('./routes/index'); 
+const usersRouter_vc = require('./routes/users'); 
+const especieRouter_vc = require('./routes/especies'); 
 
-var app = express();
+const app_vc = express();
 
 // view engine setup
-app.set('views', path.join(__dirname, 'views'));
-const partialsDir_vc = path.join(__dirname, 'views/partials');
-app.engine('hbs', engine({
+app_vc.set('views', path_vc.join(__dirname, 'views'));
+const partialsDir_vc = path_vc.join(__dirname, 'views/partials');
+
+app_vc.engine('hbs', engine_vc({
     extname: '.hbs',
     defaultLayout: 'layout', 
-    layoutsDir: path.join(__dirname, 'views/layouts'),
+    layoutsDir: path_vc.join(__dirname, 'views/layouts'),
     partialsDir: partialsDir_vc
 }));
-app.set('view engine', 'hbs');
-app.use(logger('dev'));
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
-app.use(cookieParser());
-app.use(express.static(path.join(__dirname, 'public')));
 
-app.use('/', indexRouter);
-app.use('/users', usersRouter);
-app.use(especieRouter);
-app.use('/api', especieRouter);
+app_vc.set('view engine', 'hbs');
+
+app_vc.use(logger_vc('dev'));
+app_vc.use(express.json());
+app_vc.use(express.urlencoded({ extended_vc: false }));
+app_vc.use(cookieParser_vc());
+app_vc.use(express.static(path_vc.join(__dirname, 'public')));
+
+app_vc.use('/', indexRouter_vc);
+app_vc.use('/users', usersRouter_vc);
+app_vc.use(especieRouter_vc);
+app_vc.use('/api', especieRouter_vc);
 
 // catch 404 and forward to error handler
-app.use(function(req, res, next) {
-  next(createError(404));
+app_vc.use((req_vc, res_vc, next_vc) => {
+  next_vc(createError_vc(404));
 });
 
 // error handler
-app.use((err, req, res, next)=> {
-  const statusCode = err.status || 500;
+app_vc.use((err_vc, req_vc, res_vc, next_vc) => {
+  const statusCode_vc = err_vc.status || 500;
 
-  // 1. Crea un objeto de vista "limpio" y seguro
-  const errorViewModel = {
-    // Pasa el mensaje de error
-    message: err.message,
-    
-    // Pasa el status explícitamente como una propiedad "propia"
-    status: statusCode, 
-    
-    // Solo pasa el stack si estás en modo de desarrollo
-    stack: req.app.get('env') === 'development' ? err.stack : ''
+  const errorViewModel_vc = {
+    message_vc: err_vc.message,
+    status_vc: statusCode_vc,
+    stack_vc: req_vc.app.get('env') === 'development' ? err_vc.stack : ''
   };
 
-  // 2. Establece las variables locales para la plantilla
-  res.locals.message = errorViewModel.message;
-  res.locals.error = errorViewModel; // <-- ¡AQUÍ ESTÁ EL CAMBIO!
+  res_vc.locals.message_vc = errorViewModel_vc.message_vc;
+  res_vc.locals.error_vc = errorViewModel_vc;
 
-  // 3. Renderiza la página de error
-  res.status(statusCode);
-  res.render('error');
+  res_vc.status(statusCode_vc);
+  res_vc.render('error');
 });
 
-module.exports = app;
+module.exports = app_vc;
