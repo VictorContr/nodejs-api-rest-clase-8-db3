@@ -1,0 +1,85 @@
+{{! Contenedor principal de la bienvenida }}
+<main class="container mx-auto max-w-5xl p-4 md:p-8">
+
+    {{! Tarjeta de Bienvenida }}
+    <div class="bg-white rounded-xl shadow-lg p-8 mb-10 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+            Bienvenido a tu Proyecto API REST
+        </h1>
+        <p class="text-lg text-gray-600">
+            Aquí encontrarás información fundamental sobre los conceptos clave de este proyecto.
+        </p>
+    </div>
+
+    {{! Contenedor de las tarjetas de preguntas }}
+    <div class="space-y-8">
+
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="bg-blue-600 p-5 text-white">
+                <h2 class="text-2xl font-bold">1. ¿Qué es una API REST?</h2>
+            </div>
+            <div class="p-6 md:p-8 space-y-4 text-gray-700 leading-relaxed">
+                <p>Una **API REST** (Representational State Transfer) es un estilo de arquitectura de software para construir servicios web. No es un estándar, sino un conjunto de principios.</p>
+                <p>Trata a todos los datos como **recursos** (ej. un "usuario", una "especie"). Para interactuar con esos recursos, utiliza los métodos estándar de HTTP:</p>
+                <ul class="list-disc list-inside space-y-2 pl-4">
+                    <li><b class="font-semibold text-gray-900">GET:</b> Para leer u obtener un recurso.</li>
+                    <li><b class="font-semibold text-gray-900">POST:</b> Para crear un nuevo recurso.</li>
+                    <li><b class="font-semibold text-gray-900">PUT / PATCH:</b> Para actualizar un recurso existente.</li>
+                    <li><b class="font-semibold text-gray-900">DELETE:</b> Para eliminar un recurso.</li>
+                </ul>
+                <p>Es "stateless" (sin estado), lo que significa que cada petición del cliente debe contener toda la información necesaria para ser entendida, sin depender de sesiones anteriores.</p>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="bg-green-600 p-5 text-white">
+                <h2 class="text-2xl font-bold">2. ¿Cómo implementar un manejo de errores robusto en Node.js y MySQL?</h2>
+            </div>
+            <div class="p-6 md:p-8 space-y-4 text-gray-700 leading-relaxed">
+                <p>Un manejo de errores robusto se basa en la **centralización**. No quieres que tu servidor se caiga (crashee) solo porque falló una consulta a la base de datos.</p>
+                <ul class="list-disc list-inside space-y-3 pl-4">
+                    <li>
+                        <b class="font-semibold text-gray-900">Usar `try...catch` en Controladores:</b> Envuelve toda tu lógica (especialmente las consultas a la BD con `await`) en un bloque `try...catch`. Si algo falla, pasas el error al siguiente middleware usando `next(error)`.
+                    </li>
+                    <li>
+                        <b class="font-semibold text-gray-900">Middleware de Error Centralizado:</b> Al final de tu archivo `app.js` (después de todas tus rutas), creas un middleware especial que recibe 4 argumentos: `(err, req, res, next)`.
+                    </li>
+                    <li>
+                        <b class="font-semibold text-gray-900">No Fugar Detalles:</b> Este middleware centralizado es el único lugar que envía respuestas de error (código 500). Es crucial <b class="text-red-600">nunca</b> enviar el error detallado de MySQL al cliente (ej. `err.message`), ya que puede exponer la estructura de tu base de datos. Solo envía un mensaje genérico como: `"Error interno del servidor"`.
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="bg-purple-600 p-5 text-white">
+                <h2 class="text-2xl font-bold">3. ¿Mejores prácticas para devolver respuestas HTTP adecuadas?</h2>
+            </div>
+            <div class="p-6 md:p-8 space-y-4 text-gray-700 leading-relaxed">
+                <p>Usar los códigos de estado HTTP correctos es esencial para que el "frontend" (quien consuma tu API) sepa qué pasó. La respuesta siempre debe ser un **JSON**.</p>
+                <ul class="list-disc list-inside space-y-3 pl-4">
+                    <li>
+                        <b class="font-semibold text-green-700">200 OK:</b> Éxito general. Perfecto para `GET` (cuando se encuentra el recurso).
+                    </li>
+                    <li>
+                        <b class="font-semibold text-green-700">201 Created:</b> Éxito al crear un recurso. Se usa después de un `POST` (ej. crear una nueva especie). Generalmente se devuelve el nuevo objeto creado.
+                    </li>
+                     <li>
+                        <b class="font-semibold text-green-700">204 No Content:</b> Éxito, pero no hay nada que devolver. Perfecto para `DELETE`.
+                    </li>
+                    <li>
+                        <b class="font-semibold text-yellow-700">400 Bad Request:</b> El cliente envió datos incorrectos. (ej. un email sin formato, un `nombreCientifico` vacío). Es un error de **validación**.
+                    </li>
+                    <li>
+                        <b class="font-semibold text-yellow-700">404 Not Found:</b> El recurso solicitado no existe. (ej. `GET /especies/999` y la especie 999 no está en la BD).
+                    </li>
+                    <li>
+                        <b class="font-semibold text-red-700">500 Internal Server Error:</b> Error catastrófico en el servidor. (ej. la base de datos se desconectó, hubo un error en tu lógica). Aquí es donde entra tu middleware de error.
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</main>
+
